@@ -8,4 +8,10 @@ export default () => ({
     secret: process.env.SECRET,
     expiresIn: process.env.EXPIRES_IN || '60m',
   },
+  mail: {
+    host: process.env.MAIL_HOST,
+    port: parseInt(process.env.MAIL_PORT, 10) || 587,
+    user: process.env.MAIL_USER,
+    pass: process.env.MAIL_PASS,
+  },
 });

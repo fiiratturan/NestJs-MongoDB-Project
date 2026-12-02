@@ -1,26 +1,33 @@
 import { Injectable } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import * as nodemailer from 'nodemailer';
 import { ReservationService } from './reservation.service';
 
 @Injectable()
 export class EmailService {
   private transporter;
+  private readonly from: string;
 
-  constructor(private readonly reservation: ReservationService) {
+  constructor(
+    private readonly reservation: ReservationService,
+    private readonly configService: ConfigService,
+  ) {
+    const port = this.configService.get<number>('mail.port');
+    this.from = this.configService.get<string>('mail.user');
     this.transporter = nodemailer.createTransport({
-      host: 'mail.yatdosemetamiri.com.tr',
-      port: 587,
-      secure: false,
+      host: this.configService.get<string>('mail.host'),
+      port,
+      secure: port === 465,
       auth: {
-        user: 'mehmet@yatdosemetamiri.com.tr',
-        pass: 'Z28d^3ae',
+        user: this.from,
+        pass: this.configService.get<string>('mail.pass'),
       },
     });
   }
 
   async sendEmail(to: string, subject: string, reservationId: string) {
     const mailOptions = {
-      from: 'mehmet@yatdosemetamiri.com.tr',
+      from: this.from,
       to: to, //buraya kullanici maili gelecek
       subject: subject,
       html: `
