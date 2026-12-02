@@ -11,7 +11,6 @@ import { ErrorMessages } from 'src/exceptions/error-messages';
 import { UserRole } from './schema/user-role.schema';
 import { IResult } from './interface/result.interface';
 
-
 @Injectable()
 export class UserRoleService {
   constructor(private userRoleRepository: UserRoleRepository) {}

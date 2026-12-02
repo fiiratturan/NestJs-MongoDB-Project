@@ -1,5 +1,5 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { IsMongoId, IsNotEmpty } from 'class-validator';
+import { IsMongoId } from 'class-validator';
 import { AbstractDocument } from 'src/abstractRepository/abstract.document';
 
 @Schema()

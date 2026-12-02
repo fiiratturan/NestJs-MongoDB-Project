@@ -1,6 +1,5 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { IsMongoId } from 'class-validator';
-import { Types } from 'mongoose';
 import { AbstractDocument } from 'src/abstractRepository/abstract.document';
 
 @Schema()
@@ -11,7 +10,7 @@ export class Auth extends AbstractDocument {
   @Prop({ required: true })
   password: string;
 
-  @Prop({ required: true})
+  @Prop({ required: true })
   @IsMongoId()
   userId: string;
 }
