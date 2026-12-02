@@ -1,6 +1,8 @@
-# Restoran Rezervasyon API'si
+# restaurant-reservation-api
 
-NestJS ve MongoDB ile yazılmış bir restoran rezervasyon sistemi için REST API. Kullanıcılar kayıt olup giriş yapar, restoranları listeler ve rezervasyon oluşturur; yöneticiler restoranları, rolleri ve kullanıcıları yönetir; restoran sahipleri kendi restoranlarıyla ilişkilendirilir.
+[![CI](https://github.com/fiiratturan/restaurant-reservation-api/actions/workflows/ci.yml/badge.svg)](https://github.com/fiiratturan/restaurant-reservation-api/actions/workflows/ci.yml)
+
+**Restoran Rezervasyon API'si**: NestJS ve MongoDB ile yazılmış bir restoran rezervasyon sistemi için REST API. Kullanıcılar kayıt olup giriş yapar, restoranları listeler ve rezervasyon oluşturur; yöneticiler restoranları, rolleri ve kullanıcıları yönetir; restoran sahipleri kendi restoranlarıyla ilişkilendirilir.
 
 ## Özellikler
 
@@ -155,7 +157,7 @@ Dockerfile, docker-compose.yml, docker-compose.tools.yml
 
 ### Yerel
 
-Gereksinimler: Node.js 18+, çalışan bir MongoDB.
+Gereksinimler: Node.js 20 (CI ile aynı sürüm; çok yeni sürümlerde, ör. Node 26, `jsonwebtoken` bağımlılığı `SlowBuffer` kaldırıldığı için çalışmaz) ve çalışan bir MongoDB.
 
 ```bash
 npm install
@@ -186,6 +188,8 @@ docker compose up --build
 API `http://localhost:3000`, Swagger `http://localhost:3000/api` adresindedir.
 
 ### Testler ve kod kalitesi
+
+`AuthService`, `ReservationService` ve `PasswordValidator` için Jest birim testleri vardır; repository ve servis bağımlılıkları mock'lanır, veritabanı gerekmez. Her push ve pull request'te GitHub Actions (`.github/workflows/ci.yml`) Node 20 ile lint, build ve testleri çalıştırır.
 
 ```bash
 npm run test       # birim testleri
